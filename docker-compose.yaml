@@ -1,0 +1,25 @@
+services:
+  ise14:
+    build: .
+    container_name: xilinx_ise_14_7
+    # Allows access to hardware (JTAG)
+    privileged: true 
+    # Necessary for some hardware drivers and GUI stability
+    network_mode: host 
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      # Mount the installer, projects, and persistent license/install files
+      # - ./installer:/installer
+      - ./projects:/root/projects
+      - ./licenses:/root/licenses
+      # Persist the installation so you don't have to re-run xsetup
+      - ./opt_xilinx:/opt/Xilinx 
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      # Pass through USB devices for JTAG programming (adjust as needed)
+      - /dev/bus/usb:/dev/bus/usb
+      - /run/udev:/run/udev:ro
+    stdin_open: true
+    tty: true
+    command: /bin/bash

@@ -1,0 +1,1 @@
+docker exec -it xilinx_ise_14_7 /bin/bash -c "source /opt/Xilinx/14.7/ISE_DS/settings64.sh && ise"
